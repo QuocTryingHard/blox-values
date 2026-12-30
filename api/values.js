@@ -2,7 +2,10 @@
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   try {
-    const r = await fetch('https://bffr.fr/en/value', { signal: AbortSignal.timeout(8000) });
+    const r = await fetch('https://bffr.fr/en/value', {
+      headers: { 'User-Agent': 'blox-values/1.0', 'Accept': 'text/html' },
+      signal: AbortSignal.timeout(8000)
+    });
     if (!r.ok) throw new Error('source returned ' + r.status);
     const items = parse(await r.text());
     if (items.length < 80) throw new Error('page layout changed, read ' + items.length + ' items');
